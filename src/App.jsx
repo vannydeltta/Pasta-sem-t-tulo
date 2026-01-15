@@ -19,6 +19,7 @@ import AdminRequests from '../arquivos/AdminRequests.jsx';
 import AdminWithdrawals from '../arquivos/AdminWithdrawals.jsx';
 import AdminSupport from '../arquivos/AdminSupport.jsx';
 import AdminSettings from '../arquivos/AdminSettings.jsx';
+import PaymentMethods from '../arquivos/PaymentMethods.jsx';
 
 function App() {
   return (
@@ -44,6 +45,7 @@ function App() {
         <Route path="/adminwithdrawals" element={<Layout currentPageName="AdminWithdrawals"><AdminWithdrawals /></Layout>} />
         <Route path="/adminsupport" element={<Layout currentPageName="AdminSupport"><AdminSupport /></Layout>} />
         <Route path="/adminsettings" element={<Layout currentPageName="AdminSettings"><AdminSettings /></Layout>} />
+        <Route path="/paymentmethods" element={<Layout currentPageName="PaymentMethods"><PaymentMethods /></Layout>} />
       </Routes>
     </Router>
   );

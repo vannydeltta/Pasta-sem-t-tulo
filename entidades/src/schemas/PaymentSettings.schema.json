@@ -18,6 +18,32 @@
     "bank_name": {
       "type": "string"
     },
+    "account_number": {
+      "type": "string"
+    },
+    "agency": {
+      "type": "string"
+    },
+    "accept_pix": {
+      "type": "boolean",
+      "default": true
+    },
+    "accept_credit_card": {
+      "type": "boolean",
+      "default": true
+    },
+    "accept_debit_card": {
+      "type": "boolean",
+      "default": true
+    },
+    "accept_boleto": {
+      "type": "boolean",
+      "default": true
+    },
+    "accept_transfer": {
+      "type": "boolean",
+      "default": true
+    },
     "agency_fee_percentage": {
       "type": "number",
       "default": 40

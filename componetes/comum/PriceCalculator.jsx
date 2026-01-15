@@ -1,8 +1,8 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
+import { Slider } from "@/componetes/ui/slider";
+import { Switch } from "@/componetes/ui/switch";
+import { Label } from "@/componetes/ui/label";
 import { Clock, Package, Calculator, TrendingUp } from 'lucide-react';
 
 export default function PriceCalculator({ 

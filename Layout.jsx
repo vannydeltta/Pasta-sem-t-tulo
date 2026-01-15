@@ -19,7 +19,7 @@ import {
   ClipboardList
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import WhatsAppButton from '@/components/common/WhatsAppButton';
+import WhatsAppButton from '@/componetes/comum/WhatsAppButton';
 
 export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);

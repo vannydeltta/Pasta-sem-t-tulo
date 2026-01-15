@@ -1,0 +1,50 @@
+{
+  "paymentMethods": {
+    "pix": {
+      "enabled": true,
+      "key": "51980330422",
+      "keyType": "phone",
+      "description": "Pagamento instantâneo via PIX",
+      "qrCode": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020101021126580014br.gov.bcb.pix0136519803304225204000053039865802BR5913Leidy Cleaner6009SAO PAULO62070503***6304ABCD"
+    },
+    "bankTransfer": {
+      "enabled": true,
+      "bankName": "Banco do Brasil",
+      "agency": "",
+      "accountNumber": "00003263914014",
+      "accountType": "Corrente",
+      "holderName": "Leidy Cleaner Ltda",
+      "holderDocument": "12.345.678/0001-90",
+      "description": "Transferência bancária tradicional"
+    },
+    "creditCard": {
+      "enabled": true,
+      "description": "Aceitamos Visa, Mastercard, Elo, American Express",
+      "processingFee": "2.99%",
+      "link": "https://checkout.mercadopago.com.br"
+    },
+    "debitCard": {
+      "enabled": true,
+      "description": "Pagamento com cartão de débito",
+      "processingFee": "1.99%",
+      "link": "https://checkout.mercadopago.com.br"
+    },
+    "boleto": {
+      "enabled": true,
+      "description": "Boleto bancário com vencimento em 3 dias",
+      "fee": "R$ 3,50",
+      "link": "https://boleto.gerencianet.com.br"
+    }
+  },
+  "companyInfo": {
+    "name": "Leidy Cleaner",
+    "email": "contato@leidycleaner.com.br",
+    "phone": "(51) 98033-0422",
+    "address": "São Paulo, SP"
+  },
+  "instructions": {
+    "general": "Todos os pagamentos são processados pela empresa. Após confirmação, o serviço é agendado.",
+    "refund": "Reembolsos processados em até 7 dias úteis.",
+    "support": "Dúvidas? Entre em contato: contato@leidycleaner.com.br"
+  }
+}
