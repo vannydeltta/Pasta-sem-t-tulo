@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
 import { 
   Clock, 
   Package, 
@@ -12,7 +12,7 @@ import {
   Info
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import PriceCalculator from '@/components/common/PriceCalculator';
+import PriceCalculator from '@/componetes/comum/PriceCalculator';
 
 export default function Precos() {
   const [hours, setHours] = useState(3);

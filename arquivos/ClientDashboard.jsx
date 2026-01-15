@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
 import { 
   Calendar, 
   Clock, 
@@ -17,7 +17,7 @@ import {
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { StatusBadge } from '@/components/common/StatusBadge';
+import { StatusBadge } from '@/componetes/comum/StatusBadge';
 
 export default function ClientDashboard() {
   const [user, setUser] = useState(null);

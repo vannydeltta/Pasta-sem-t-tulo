@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
 import { 
   Sparkles, 
   Clock, 
@@ -18,8 +18,8 @@ import {
   Briefcase
 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import PriceCalculator from '@/components/common/PriceCalculator';
-import WhatsAppButton from '@/components/common/WhatsAppButton';
+import PriceCalculator from '@/componetes/comum/PriceCalculator';
+import WhatsAppButton from '@/componetes/comum/WhatsAppButton';
 
 export default function Home() {
   const [hours, setHours] = useState(3);

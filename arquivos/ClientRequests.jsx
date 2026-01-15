@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Textarea } from "@/componetes/ui/textarea";
 import { 
   Calendar, 
   Clock, 
@@ -17,15 +17,15 @@ import {
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
-import { StatusBadge, PaymentBadge } from '@/components/common/StatusBadge';
-import StarRating from '@/components/common/StarRating';
+import { StatusBadge, PaymentBadge } from '@/componetes/comum/StatusBadge';
+import StarRating from '@/componetes/comum/StarRating';
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogDescription,
-} from "@/components/ui/dialog";
+} from "@/componetes/ui/dialog";
 
 export default function ClientRequests() {
   const [user, setUser] = useState(null);

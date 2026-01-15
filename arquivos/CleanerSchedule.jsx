@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/componetes/ui/tabs";
 import { 
   Calendar, 
   Clock, 
@@ -17,7 +17,7 @@ import {
 import { format, addDays, startOfWeek, isSameDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
-import { StatusBadge } from '@/components/common/StatusBadge';
+import { StatusBadge } from '@/componetes/comum/StatusBadge';
 import { toast } from 'sonner';
 
 export default function CleanerSchedule() {

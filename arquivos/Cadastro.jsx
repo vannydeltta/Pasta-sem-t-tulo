@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/componetes/ui/card";
+import { Input } from "@/componetes/ui/input";
+import { Label } from "@/componetes/ui/label";
+import { Textarea } from "@/componetes/ui/textarea";
+import { RadioGroup, RadioGroupItem } from "@/componetes/ui/radio-group";
 import { 
   User, 
   Sparkles, 

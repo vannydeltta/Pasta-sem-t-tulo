@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/componetes/ui/card";
+import { Input } from "@/componetes/ui/input";
+import { Label } from "@/componetes/ui/label";
+import { Badge } from "@/componetes/ui/badge";
 import { 
   Wallet, 
   TrendingUp, 

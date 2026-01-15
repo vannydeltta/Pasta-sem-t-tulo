@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
+import { Switch } from "@/componetes/ui/switch";
+import { Label } from "@/componetes/ui/label";
 import { Calendar, CheckCircle2, XCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { format, addMonths, startOfMonth } from 'date-fns';

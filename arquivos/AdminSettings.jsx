@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/componetes/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Input } from "@/componetes/ui/input";
+import { Label } from "@/componetes/ui/label";
+import { Checkbox } from "@/componetes/ui/checkbox";
 import { 
   Settings, 
   DollarSign,
@@ -30,7 +31,14 @@ export default function AdminSettings() {
     reward_threshold: 10,
     pix_key: '',
     pix_key_type: 'cpf',
-    bank_name: ''
+    bank_name: '',
+    account_number: '',
+    agency: '',
+    accept_pix: true,
+    accept_credit_card: true,
+    accept_debit_card: true,
+    accept_boleto: true,
+    accept_transfer: true
   });
 
   useEffect(() => {
@@ -62,7 +70,14 @@ export default function AdminSettings() {
         reward_threshold: existingSettings.reward_threshold || 10,
         pix_key: existingSettings.pix_key || '',
         pix_key_type: existingSettings.pix_key_type || 'cpf',
-        bank_name: existingSettings.bank_name || ''
+        bank_name: existingSettings.bank_name || '',
+        account_number: existingSettings.account_number || '',
+        agency: existingSettings.agency || '',
+        accept_pix: existingSettings.accept_pix !== undefined ? existingSettings.accept_pix : true,
+        accept_credit_card: existingSettings.accept_credit_card !== undefined ? existingSettings.accept_credit_card : true,
+        accept_debit_card: existingSettings.accept_debit_card !== undefined ? existingSettings.accept_debit_card : true,
+        accept_boleto: existingSettings.accept_boleto !== undefined ? existingSettings.accept_boleto : true,
+        accept_transfer: existingSettings.accept_transfer !== undefined ? existingSettings.accept_transfer : true
       });
     }
   }, [existingSettings]);
@@ -178,6 +193,69 @@ export default function AdminSettings() {
         </Card>
       </motion.div>
 
+      {/* Payment Methods */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+      >
+        <Card className="border-0 shadow-lg">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <DollarSign className="w-5 h-5 text-green-600" />
+              Métodos de Pagamento Aceitos
+            </CardTitle>
+            <CardDescription>
+              Selecione os métodos de pagamento disponíveis para os clientes
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="accept_pix"
+                  checked={settings.accept_pix}
+                  onCheckedChange={(checked) => setSettings({ ...settings, accept_pix: checked })}
+                />
+                <Label htmlFor="accept_pix">PIX</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="accept_credit_card"
+                  checked={settings.accept_credit_card}
+                  onCheckedChange={(checked) => setSettings({ ...settings, accept_credit_card: checked })}
+                />
+                <Label htmlFor="accept_credit_card">Cartão de Crédito</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="accept_debit_card"
+                  checked={settings.accept_debit_card}
+                  onCheckedChange={(checked) => setSettings({ ...settings, accept_debit_card: checked })}
+                />
+                <Label htmlFor="accept_debit_card">Cartão de Débito</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="accept_boleto"
+                  checked={settings.accept_boleto}
+                  onCheckedChange={(checked) => setSettings({ ...settings, accept_boleto: checked })}
+                />
+                <Label htmlFor="accept_boleto">Boleto Bancário</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="accept_transfer"
+                  checked={settings.accept_transfer}
+                  onCheckedChange={(checked) => setSettings({ ...settings, accept_transfer: checked })}
+                />
+                <Label htmlFor="accept_transfer">Transferência Bancária</Label>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+
       {/* Rewards */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -271,6 +349,24 @@ export default function AdminSettings() {
                 value={settings.bank_name}
                 onChange={(e) => setSettings({ ...settings, bank_name: e.target.value })}
                 placeholder="Nome do banco"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="agency">Agência</Label>
+              <Input
+                id="agency"
+                value={settings.agency}
+                onChange={(e) => setSettings({ ...settings, agency: e.target.value })}
+                placeholder="Número da agência"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="account_number">Número da Conta</Label>
+              <Input
+                id="account_number"
+                value={settings.account_number}
+                onChange={(e) => setSettings({ ...settings, account_number: e.target.value })}
+                placeholder="Número da conta"
               />
             </div>
           </CardContent>

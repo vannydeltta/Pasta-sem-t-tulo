@@ -2,15 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Switch } from "@/components/ui/switch";
+import { Button } from "@/componetes/ui/button";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/componetes/ui/card";
+import { Input } from "@/componetes/ui/input";
+import { Label } from "@/componetes/ui/label";
+import { Textarea } from "@/componetes/ui/textarea";
+import { Calendar } from "@/componetes/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/componetes/ui/popover";
+import { RadioGroup, RadioGroupItem } from "@/componetes/ui/radio-group";
+import { Switch } from "@/componetes/ui/switch";
 import { 
   Calendar as CalendarIcon, 
   Clock, 
@@ -27,7 +27,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import PriceCalculator from '@/components/common/PriceCalculator';
+import PriceCalculator from '@/componetes/comum/PriceCalculator';
 
 export default function BookCleaning() {
   const navigate = useNavigate();

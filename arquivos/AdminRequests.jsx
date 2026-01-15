@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/componetes/ui/card";
+import { Button } from "@/componetes/ui/button";
+import { Input } from "@/componetes/ui/input";
 import { 
   Calendar, 
   Search,
@@ -17,14 +17,14 @@ import {
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
-import { StatusBadge, PaymentBadge } from '@/components/common/StatusBadge';
+import { StatusBadge, PaymentBadge } from '@/componetes/comum/StatusBadge';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/componetes/ui/select";
 import { toast } from 'sonner';
 
 export default function AdminRequests() {
