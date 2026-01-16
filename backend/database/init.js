@@ -40,6 +40,10 @@ const initDatabase = () => {
       availability TEXT,
       rating DECIMAL(3,2) DEFAULT 0.0,
       total_reviews INTEGER DEFAULT 0,
+      total_cleanings INTEGER DEFAULT 0,
+      available_balance DECIMAL(10,2) DEFAULT 0.00,
+      total_earnings DECIMAL(10,2) DEFAULT 0.00,
+      verified BOOLEAN DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES users (id)
     )
@@ -130,6 +134,42 @@ const initDatabase = () => {
       reward_threshold INTEGER DEFAULT 10,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
+  // Tabela de saques
+  db.run(`
+    CREATE TABLE IF NOT EXISTS withdrawals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      amount DECIMAL(10,2) NOT NULL,
+      bank_name TEXT NOT NULL,
+      account_number TEXT NOT NULL,
+      agency TEXT NOT NULL,
+      account_holder TEXT NOT NULL,
+      account_type TEXT CHECK(account_type IN ('checking', 'savings')) DEFAULT 'checking',
+      status TEXT CHECK(status IN ('pending', 'processing', 'completed', 'cancelled')) DEFAULT 'pending',
+      description TEXT,
+      processed_date DATETIME,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users (id)
+    )
+  `);
+
+  // Tabela de recompensas
+  db.run(`
+    CREATE TABLE IF NOT EXISTS rewards (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      cleaner_id INTEGER NOT NULL,
+      cleaning_id INTEGER,
+      amount DECIMAL(10,2) NOT NULL,
+      reason TEXT NOT NULL,
+      status TEXT CHECK(status IN ('pending', 'approved', 'rejected')) DEFAULT 'pending',
+      rejection_reason TEXT,
+      approved_at DATETIME,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (cleaner_id) REFERENCES users (id),
+      FOREIGN KEY (cleaning_id) REFERENCES cleanings (id)
     )
   `);
 

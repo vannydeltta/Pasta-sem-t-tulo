@@ -283,11 +283,11 @@ export default function Layout({ children, currentPageName }) {
                 Limpeza profissional com qualidade garantida
               </p>
               <div className="flex items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
-                <a href="tel:+555198033-0422" className="hover:text-emerald-600 transition-colors">
-                  📞 (51) 98033-0422
+                <a href="tel:+555198030-3740" className="hover:text-emerald-600 transition-colors">
+                  📞 (51) 98030-3740
                 </a>
-                <a href="mailto:contato@leidycleaner.com.br" className="hover:text-emerald-600 transition-colors">
-                  ✉️ contato@leidycleaner.com.br
+                <a href="mailto:leidycleaner@gmail.com" className="hover:text-emerald-600 transition-colors">
+                  ✉️ leidycleaner@gmail.com
                 </a>
               </div>
             </div>

@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { base44 } from '@/api/base44Client';
+import { useAuth } from './componetes/interfacedousuario/AuthContext';
+import { useToast } from './componetes/interfacedousuario/ToastContext';
 import { Button } from "@/components/ui/button";
-import { 
-  Home, 
-  User, 
-  Calendar, 
-  Settings, 
-  LogOut, 
-  Menu, 
-  X, 
-  Sun, 
+import {
+  Home,
+  User,
+  Calendar,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+  Sun,
   Moon,
   Sparkles,
   Shield,
@@ -22,8 +23,8 @@ import { cn } from '@/lib/utils';
 import WhatsAppButton from '@/componetes/comum/WhatsAppButton';
 
 export default function Layout({ children, currentPageName }) {
-  const [user, setUser] = useState(null);
-  const [userProfile, setUserProfile] = useState(null);
+  const { user, logout, isAuthenticated, isClient, isCleaner, isAdmin } = useAuth();
+  const { error: toastError } = useToast();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [theme, setTheme] = useState('light');
 
@@ -33,31 +34,6 @@ export default function Layout({ children, currentPageName }) {
     document.documentElement.classList.toggle('dark', savedTheme === 'dark');
   }, []);
 
-  useEffect(() => {
-    loadUser();
-  }, []);
-
-  const loadUser = async () => {
-    try {
-      const userData = await base44.auth.me();
-      setUser(userData);
-      
-      // Try to load cleaner or client profile
-      const cleanerProfiles = await base44.entities.CleanerProfile.filter({ user_email: userData.email });
-      if (cleanerProfiles.length > 0) {
-        setUserProfile({ type: 'cleaner', data: cleanerProfiles[0] });
-        return;
-      }
-      
-      const clientProfiles = await base44.entities.ClientProfile.filter({ user_email: userData.email });
-      if (clientProfiles.length > 0) {
-        setUserProfile({ type: 'client', data: clientProfiles[0] });
-      }
-    } catch (e) {
-      // Not logged in
-    }
-  };
-
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
@@ -66,13 +42,14 @@ export default function Layout({ children, currentPageName }) {
   };
 
   const handleLogout = () => {
-    base44.auth.logout();
+    logout();
+    toastError('Você foi desconectado com sucesso');
   };
 
   const isPublicPage = ['Home', 'Precos', 'Cadastro'].includes(currentPageName);
 
   const getNavItems = () => {
-    if (!user) {
+    if (!isAuthenticated) {
       return [
         { name: 'Início', page: 'Home', icon: Home },
         { name: 'Preços', page: 'Precos', icon: ClipboardList },
@@ -80,7 +57,7 @@ export default function Layout({ children, currentPageName }) {
       ];
     }
 
-    if (user.role === 'admin') {
+    if (isAdmin) {
       return [
         { name: 'Dashboard', page: 'AdminDashboard', icon: Shield },
         { name: 'Faxineiras', page: 'AdminCleaners', icon: Users },
@@ -91,22 +68,27 @@ export default function Layout({ children, currentPageName }) {
       ];
     }
 
-    if (userProfile?.type === 'cleaner') {
+    if (isCleaner) {
       return [
         { name: 'Meus Serviços', page: 'CleanerDashboard', icon: Home },
         { name: 'Agenda', page: 'CleanerSchedule', icon: Calendar },
         { name: 'Disponibilidade', page: 'CleanerAvailability', icon: Calendar },
         { name: 'Saques', page: 'CleanerWithdrawals', icon: Sparkles },
         { name: 'Perfil', page: 'CleanerProfile', icon: User },
+        { name: 'Recompensas', page: 'CleanerRewards', icon: Sparkles },
       ];
     }
 
-    return [
-      { name: 'Início', page: 'ClientDashboard', icon: Home },
-      { name: 'Pedir Limpeza', page: 'BookCleaning', icon: Calendar },
-      { name: 'Meus Pedidos', page: 'ClientRequests', icon: ClipboardList },
-      { name: 'Perfil', page: 'ClientProfilePage', icon: User },
-    ];
+    if (isClient) {
+      return [
+        { name: 'Dashboard', page: 'ClientDashboard', icon: Home },
+        { name: 'Agendar Limpeza', page: 'BookCleaning', icon: Calendar },
+        { name: 'Meus Pedidos', page: 'ClientRequests', icon: ClipboardList },
+        { name: 'Perfil', page: 'ClientProfilePage', icon: User },
+      ];
+    }
+
+    return [];
   };
 
   const navItems = getNavItems();
@@ -240,7 +222,7 @@ export default function Layout({ children, currentPageName }) {
                 );
               })}
               
-              {user ? (
+              {isAuthenticated ? (
                 <button
                   onClick={handleLogout}
                   className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 mt-4"
@@ -249,12 +231,11 @@ export default function Layout({ children, currentPageName }) {
                   Sair
                 </button>
               ) : (
-                <Button
-                  onClick={() => base44.auth.redirectToLogin()}
-                  className="mt-4 w-full bg-gradient-to-r from-emerald-500 to-teal-600"
-                >
-                  Entrar
-                </Button>
+                <Link to="/cadastro">
+                  <Button className="mt-4 w-full bg-gradient-to-r from-emerald-500 to-teal-600">
+                    Entrar
+                  </Button>
+                </Link>
               )}
             </nav>
           </div>

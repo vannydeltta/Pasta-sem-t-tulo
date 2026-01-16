@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../componetes/interfacedousuario/AuthContext';
+import { useToast } from '../componetes/interfacedousuario/ToastContext';
+import { useApiOperation } from '../componetes/comum/useAsyncOperation';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Button } from "@/componetes/ui/button";
@@ -8,9 +11,9 @@ import { Input } from "@/componetes/ui/input";
 import { Label } from "@/componetes/ui/label";
 import { Textarea } from "@/componetes/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/componetes/ui/radio-group";
-import { 
-  User, 
-  Sparkles, 
+import {
+  User,
+  Sparkles,
   Phone,
   MapPin,
   FileText,
@@ -23,95 +26,74 @@ import { motion } from 'framer-motion';
 
 export default function Cadastro() {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
+  const { user, login, register } = useAuth();
+  const { success, error: toastError } = useToast();
   const [userType, setUserType] = useState('client');
-  const [loading, setLoading] = useState(false);
   const [existingProfile, setExistingProfile] = useState(null);
-  
+
   const [formData, setFormData] = useState({
-    full_name: '',
+    name: '',
+    email: '',
+    password: '',
     phone: '',
-    cpf: '',
     address: '',
-    city: '',
     bio: '',
     pix_key: ''
   });
 
+  // Hook para operações de login
+  const loginOperation = useApiOperation(async (credentials) => {
+    return await login(credentials.email, credentials.password);
+  }, {
+    onSuccess: (result) => {
+      success('Login realizado com sucesso!');
+      navigate(createPageUrl(userType === 'client' ? 'ClientDashboard' : 'CleanerDashboard'));
+    },
+    onError: (err) => {
+      toastError(err.message || 'Erro ao fazer login');
+    }
+  });
+
+  // Hook para operações de registro
+  const registerOperation = useApiOperation(async (userData) => {
+    return await register({
+      ...userData,
+      user_type: userType
+    });
+  }, {
+    onSuccess: (result) => {
+      success('Conta criada com sucesso!');
+      navigate(createPageUrl(userType === 'client' ? 'ClientDashboard' : 'CleanerDashboard'));
+    },
+    onError: (err) => {
+      toastError(err.message || 'Erro ao criar conta');
+    }
+  });
+
   useEffect(() => {
-    checkAuth();
-  }, []);
-
-  const checkAuth = async () => {
-    try {
-      const userData = await base44.auth.me();
-      setUser(userData);
-      setFormData(prev => ({ ...prev, full_name: userData.full_name || '' }));
-      
-      // Check if user already has a profile
-      const cleanerProfiles = await base44.entities.CleanerProfile.filter({ user_email: userData.email });
-      if (cleanerProfiles.length > 0) {
-        setExistingProfile({ type: 'cleaner', data: cleanerProfiles[0] });
-        return;
-      }
-      
-      const clientProfiles = await base44.entities.ClientProfile.filter({ user_email: userData.email });
-      if (clientProfiles.length > 0) {
-        setExistingProfile({ type: 'client', data: clientProfiles[0] });
-      }
-    } catch (e) {
-      // Not logged in - will show login prompt
+    if (user) {
+      // Se já está logado, redirecionar para dashboard apropriado
+      navigate(createPageUrl(user.user_type === 'client' ? 'ClientDashboard' : 'CleanerDashboard'));
     }
-  };
+  }, [user, navigate]);
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    if (!user) {
-      base44.auth.redirectToLogin(window.location.href);
-      return;
-    }
-
-    setLoading(true);
-
-    if (userType === 'cleaner') {
-      await base44.entities.CleanerProfile.create({
-        user_email: user.email,
-        full_name: formData.full_name,
-        phone: formData.phone,
-        cpf: formData.cpf,
-        address: formData.address,
-        city: formData.city,
-        bio: formData.bio,
-        pix_key: formData.pix_key,
-        available: true,
-        verified: false,
-        total_cleanings: 0,
-        average_rating: 0,
-        consecutive_five_stars: 0,
-        rewards_earned: 0,
-        total_earnings: 0
-      });
-      navigate(createPageUrl('CleanerDashboard'));
-    } else {
-      await base44.entities.ClientProfile.create({
-        user_email: user.email,
-        full_name: formData.full_name,
-        phone: formData.phone,
-        cpf: formData.cpf,
-        addresses: formData.address ? [{
-          label: 'Casa',
-          address: formData.address,
-          city: formData.city
-        }] : [],
-        total_bookings: 0,
-        favorite_cleaners: []
-      });
-      navigate(createPageUrl('ClientDashboard'));
-    }
-
-    setLoading(false);
+    await loginOperation.execute({
+      email: formData.email,
+      password: formData.password
+    });
   };
 
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    await registerOperation.execute({
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      phone: formData.phone
+    });
+  };
   if (existingProfile) {
     return (
       <div className="max-w-lg mx-auto">

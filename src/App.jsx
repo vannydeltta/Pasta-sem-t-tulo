@@ -1,4 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from '../componetes/interfacedousuario/AuthContext';
+import { ToastProvider } from '../componetes/interfacedousuario/ToastContext';
+import { ClientGuard, CleanerGuard, AdminGuard, GuestGuard } from '../componetes/interfacedousuario/AuthGuard';
 import Layout from '../Layout.jsx';
 import Home from '../arquivos/Home.jsx';
 import Precos from '../arquivos/Precos.jsx';
@@ -23,31 +26,44 @@ import PaymentMethods from '../arquivos/PaymentMethods.jsx';
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Layout currentPageName="Home"><Home /></Layout>} />
-        <Route path="/home" element={<Layout currentPageName="Home"><Home /></Layout>} />
-        <Route path="/precos" element={<Layout currentPageName="Precos"><Precos /></Layout>} />
-        <Route path="/cadastro" element={<Layout currentPageName="Cadastro"><Cadastro /></Layout>} />
-        <Route path="/clientdashboard" element={<Layout currentPageName="ClientDashboard"><ClientDashboard /></Layout>} />
-        <Route path="/bookcleaning" element={<Layout currentPageName="BookCleaning"><BookCleaning /></Layout>} />
-        <Route path="/clientrequests" element={<Layout currentPageName="ClientRequests"><ClientRequests /></Layout>} />
-        <Route path="/clientprofilepage" element={<Layout currentPageName="ClientProfilePage"><ClientProfilePage /></Layout>} />
-        <Route path="/cleanerdashboard" element={<Layout currentPageName="CleanerDashboard"><CleanerDashboard /></Layout>} />
-        <Route path="/cleanerschedule" element={<Layout currentPageName="CleanerSchedule"><CleanerSchedule /></Layout>} />
-        <Route path="/cleaneravailability" element={<Layout currentPageName="CleanerAvailability"><CleanerAvailability /></Layout>} />
-        <Route path="/cleanerwithdrawals" element={<Layout currentPageName="CleanerWithdrawals"><CleanerWithdrawals /></Layout>} />
-        <Route path="/cleanerprofile" element={<Layout currentPageName="CleanerProfile"><CleanerProfile /></Layout>} />
-        <Route path="/cleanerrewards" element={<Layout currentPageName="CleanerRewards"><CleanerRewards /></Layout>} />
-        <Route path="/admindashboard" element={<Layout currentPageName="AdminDashboard"><AdminDashboard /></Layout>} />
-        <Route path="/admincleaners" element={<Layout currentPageName="AdminCleaners"><AdminCleaners /></Layout>} />
-        <Route path="/adminrequests" element={<Layout currentPageName="AdminRequests"><AdminRequests /></Layout>} />
-        <Route path="/adminwithdrawals" element={<Layout currentPageName="AdminWithdrawals"><AdminWithdrawals /></Layout>} />
-        <Route path="/adminsupport" element={<Layout currentPageName="AdminSupport"><AdminSupport /></Layout>} />
-        <Route path="/adminsettings" element={<Layout currentPageName="AdminSettings"><AdminSettings /></Layout>} />
-        <Route path="/paymentmethods" element={<Layout currentPageName="PaymentMethods"><PaymentMethods /></Layout>} />
-      </Routes>
-    </Router>
+    <AuthProvider>
+      <ToastProvider>
+        <Router>
+          <Routes>
+            {/* Rotas públicas */}
+            <Route path="/" element={<GuestGuard><Layout currentPageName="Home"><Home /></Layout></GuestGuard>} />
+            <Route path="/home" element={<GuestGuard><Layout currentPageName="Home"><Home /></Layout></GuestGuard>} />
+            <Route path="/precos" element={<Layout currentPageName="Precos"><Precos /></Layout>} />
+            <Route path="/cadastro" element={<GuestGuard><Layout currentPageName="Cadastro"><Cadastro /></Layout></GuestGuard>} />
+
+            {/* Rotas do cliente */}
+            <Route path="/clientdashboard" element={<ClientGuard><Layout currentPageName="ClientDashboard"><ClientDashboard /></Layout></ClientGuard>} />
+            <Route path="/bookcleaning" element={<ClientGuard><Layout currentPageName="BookCleaning"><BookCleaning /></Layout></ClientGuard>} />
+            <Route path="/clientrequests" element={<ClientGuard><Layout currentPageName="ClientRequests"><ClientRequests /></Layout></ClientGuard>} />
+            <Route path="/clientprofilepage" element={<ClientGuard><Layout currentPageName="ClientProfilePage"><ClientProfilePage /></Layout></ClientGuard>} />
+
+            {/* Rotas do cleaner */}
+            <Route path="/cleanerdashboard" element={<CleanerGuard><Layout currentPageName="CleanerDashboard"><CleanerDashboard /></Layout></CleanerGuard>} />
+            <Route path="/cleanerschedule" element={<CleanerGuard><Layout currentPageName="CleanerSchedule"><CleanerSchedule /></Layout></CleanerGuard>} />
+            <Route path="/cleaneravailability" element={<CleanerGuard><Layout currentPageName="CleanerAvailability"><CleanerAvailability /></Layout></CleanerGuard>} />
+            <Route path="/cleanerwithdrawals" element={<CleanerGuard><Layout currentPageName="CleanerWithdrawals"><CleanerWithdrawals /></Layout></CleanerGuard>} />
+            <Route path="/cleanerprofile" element={<CleanerGuard><Layout currentPageName="CleanerProfile"><CleanerProfile /></Layout></CleanerGuard>} />
+            <Route path="/cleanerrewards" element={<CleanerGuard><Layout currentPageName="CleanerRewards"><CleanerRewards /></Layout></CleanerGuard>} />
+
+            {/* Rotas do admin */}
+            <Route path="/admindashboard" element={<AdminGuard><Layout currentPageName="AdminDashboard"><AdminDashboard /></Layout></AdminGuard>} />
+            <Route path="/admincleaners" element={<AdminGuard><Layout currentPageName="AdminCleaners"><AdminCleaners /></Layout></AdminGuard>} />
+            <Route path="/adminrequests" element={<AdminGuard><Layout currentPageName="AdminRequests"><AdminRequests /></Layout></AdminGuard>} />
+            <Route path="/adminwithdrawals" element={<AdminGuard><Layout currentPageName="AdminWithdrawals"><AdminWithdrawals /></Layout></AdminGuard>} />
+            <Route path="/adminsupport" element={<AdminGuard><Layout currentPageName="AdminSupport"><AdminSupport /></Layout></AdminGuard>} />
+            <Route path="/adminsettings" element={<AdminGuard><Layout currentPageName="AdminSettings"><AdminSettings /></Layout></AdminGuard>} />
+
+            {/* Rota de métodos de pagamento (pode ser acessada por todos os tipos de usuário) */}
+            <Route path="/paymentmethods" element={<Layout currentPageName="PaymentMethods"><PaymentMethods /></Layout>} />
+          </Routes>
+        </Router>
+      </ToastProvider>
+    </AuthProvider>
   );
 }
 

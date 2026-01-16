@@ -24,6 +24,9 @@ app.use('/api/payments', require('./routes/payments'));
 app.use('/api/cleaners', require('./routes/cleaners'));
 app.use('/api/clients', require('./routes/clients'));
 app.use('/api/settings', require('./routes/settings'));
+app.use('/api/withdrawals', require('./routes/withdrawals'));
+app.use('/api/reviews', require('./routes/reviews'));
+app.use('/api/rewards', require('./routes/rewards'));
 
 // Rota catch-all para SPA
 if (process.env.NODE_ENV === 'production') {
