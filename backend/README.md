@@ -143,6 +143,34 @@ Atualiza status do pagamento (apenas admin).
 #### GET /api/payments/stats/summary
 Retorna estatísticas de pagamentos (apenas admin).
 
+## Funcionalidades Totais do Programa
+
+A plataforma Leidy Cleaner oferece as seguintes funcionalidades principais:
+
+- **Registro e Autenticação**: Cadastro de usuários (clientes, profissionais de limpeza e administradores) com validação e segurança.
+- **Gerenciamento de Perfis**: Perfis detalhados para clientes e cleaners, incluindo informações pessoais e profissionais.
+- **Solicitações de Limpeza**: Criação, agendamento e gerenciamento de serviços de limpeza residencial.
+- **Sistema de Pagamentos**: Processamento de pagamentos, métodos de pagamento e estatísticas.
+- **Avaliações e Feedback**: Sistema de reviews para avaliar serviços.
+- **Saques e Recompensas**: Funcionalidades para cleaners retirarem ganhos e participarem de programas de recompensas.
+- **Multas e Controle**: Aplicação de multas por violações e configurações de pagamento.
+- **Trabalhos Regulares e Pagamentos Automáticos**: Suporte a serviços recorrentes e pagamentos programados.
+- **Painel Administrativo**: Ferramentas para administradores gerenciarem usuários, limpezas e pagamentos.
+- **Notificações e Suporte**: Integração com WhatsApp e sistema de suporte.
+
+## Funções Auxiliares
+
+O backend inclui várias funções auxiliares para facilitar o desenvolvimento e manutenção:
+
+- **Validação de Dados**: Uso de `express-validator` para validar entradas de formulários e APIs.
+- **Hash de Senhas**: Função para criptografar senhas com `bcryptjs` antes de armazenar no banco.
+- **Geração de Tokens JWT**: Criação e verificação de tokens para autenticação segura.
+- **Cálculo de Preços**: Utilitários para calcular custos de serviços baseados em horas e tipo de limpeza.
+- **Envio de Notificações**: Funções para integrar com WhatsApp e enviar mensagens automáticas.
+- **Manipulação de Datas**: Helpers para agendamento e formatação de datas/horas.
+- **Controle de Acesso**: Middleware para verificar roles de usuário (client, cleaner, admin).
+- **Estatísticas e Relatórios**: Funções para gerar resumos de pagamentos, limpezas e usuários.
+
 ## Autenticação
 
 A API usa JWT (JSON Web Tokens) para autenticação. Para acessar endpoints protegidos:
