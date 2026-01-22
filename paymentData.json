@@ -2,10 +2,10 @@
   "paymentMethods": {
     "pix": {
       "enabled": true,
-      "key": "51980330422",
+      "key": "51980303740",
       "keyType": "phone",
       "description": "Pagamento instantâneo via PIX",
-      "qrCode": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020101021126580014br.gov.bcb.pix0136519803304225204000053039865802BR5913Leidy Cleaner6009SAO PAULO62070503***6304ABCD"
+      "qrCode": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020101021126580014br.gov.bcb.pix0136519803037405204000053039865802BR5913Leidy Cleaner6009SAO PAULO62070503***6304ABCD"
     },
     "bankTransfer": {
       "enabled": true,
@@ -39,7 +39,7 @@
   "companyInfo": {
     "name": "Leidy Cleaner",
     "email": "contato@leidycleaner.com.br",
-    "phone": "(51) 98033-0422",
+    "phone": "(51) 98030-3740",
     "address": "São Paulo, SP"
   },
   "instructions": {
